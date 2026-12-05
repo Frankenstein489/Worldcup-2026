@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { Fixture } from "@/lib/types";
 
-const FDORG_KEY = "861e12a102034589a9d26ff8f8007427";
+const FDORG_KEY = process.env.FD_API_KEY ?? "";
 const FDORG_URL = "https://api.football-data.org/v4/competitions/WC/matches";
 
 function get_nst_details(utcIso: string) {
@@ -12,7 +12,7 @@ function get_nst_details(utcIso: string) {
   const year = nst_date.getUTCFullYear();
   const month = String(nst_date.getUTCMonth() + 1).padStart(2, "0");
   const day = String(nst_date.getUTCDate()).padStart(2, "0");
-  
+
   const hours = String(nst_date.getUTCHours()).padStart(2, "0");
   const minutes = String(nst_date.getUTCMinutes()).padStart(2, "0");
 
@@ -23,6 +23,13 @@ function get_nst_details(utcIso: string) {
 }
 
 export async function GET() {
+  if (!FDORG_KEY) {
+    return NextResponse.json(
+      { error: "FD_API_KEY is not set" },
+      { status: 500 },
+    );
+  }
+
   try {
     const res = await fetch(FDORG_URL, {
       headers: { "X-Auth-Token": FDORG_KEY },
@@ -32,7 +39,7 @@ export async function GET() {
     const data = await res.json();
     const fixtures: Fixture[] = (data.matches as any[]).map((m: any) => {
       const nst = get_nst_details(m.utcDate);
-      
+
       return {
         match_id: String(m.id),
         date: nst.date,
