@@ -8,15 +8,15 @@ App/build/
 **/__pycache__/
 **/*.py[cod]
 **/*$py.class
-Pemba/venv/
-Pemba/.venv/
+Pranay/venv/
+Pranay/.venv/
 env/
 .env/
 
 # Data and ML model artifacts
-Pemba/data/
-Pemba/models/
-Pemba/predictions/
+Pranay/data/
+Pranay/models/
+Pranay/predictions/
 
 # Environment variables and secrets
 .env
