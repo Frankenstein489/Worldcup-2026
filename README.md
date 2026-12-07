@@ -6,31 +6,6 @@ The predictions come from XGBoost classifiers trained on historical match data, 
 
 ## Results
 
-Scored on the 102 finished matches (the third-place match and the final were not yet played in the data). The metric is the Ranked Probability Score (RPS), where lower is better.
-
-| Model                      | Matches | Avg RPS (lower is better) | Correct outcome picks |
-| -------------------------- | ------- | ------------------------- | --------------------- |
-| Sunless                    | 102     | **0.2219**                | 56 / 102 (54.9%)      |
-| Frank                      | 102     | 0.2433                    | 55 / 102 (53.9%)      |
-| Baseline: 1/3 each outcome | 102     | 0.2451                    | n/a                   |
-
-Average RPS by stage:
-
-| Stage          | Matches | Sunless | Frank  |
-| -------------- | ------- | ------- | ------ |
-| Group stage    | 72      | 0.2174  | 0.2417 |
-| Round of 32    | 16      | 0.2085  | 0.2905 |
-| Round of 16    | 8       | 0.3042  | 0.2390 |
-| Quarter-finals | 4       | 0.1807  | 0.1056 |
-
-| Semi-finals # WC2026 Predictor
-
-A web app that compares two machine learning models predicting FIFA World Cup 2026 matches. For every fixture, each model gives a probability of a home win, a draw and an away win. As matches finish, the app scores both models against the real results and ranks them on a leaderboard.
-
-The predictions come from XGBoost classifiers trained on historical match data, not from a language model.
-
-## Results
-
 Scored on 103 matches: the 102 finished matches in the fixtures data plus the final (Spain 1-0 Argentina). The third-place match (France vs England) is not included because its result is not in the data. The metric is the Ranked Probability Score (RPS), where lower is better.
 
 | Model                      | Matches | Avg RPS (lower is better) | Correct outcome picks |
